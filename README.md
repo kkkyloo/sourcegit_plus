@@ -1,4 +1,20 @@
-# SourceGit - Opensource Git GUI client.
+# SourceGit Plus — Opensource Git GUI client
+
+**English** | [Русский (README.ru.md)](README.ru.md)
+
+> Fork of [SourceGit](https://github.com/sourcegit-scm/sourcegit) with a few extra features.
+> Tracks upstream **v2026.17**. Download: **[latest release](https://github.com/kkkyloo/sourcegit_plus/releases/latest)**.
+
+## Plus-only features
+
+* **Drag and drop in Local Changes** — drag files, or whole folders in tree mode, between **UNSTAGED** and **STAGED** to stage or unstage them. Multi-selection is dragged as a whole.
+* **Ahead / behind counters** — the Pull and Push toolbar buttons show how many commits the current branch is behind and ahead of its upstream.
+* **Commit directly to a branch** — commit selected changes onto any local branch that is not checked out, without switching to it. Warns when the target branch has its own version of a file, and can optionally discard the changes from the working copy afterwards.
+* **No update prompts** — update detection is compiled out, so the app never notifies about upstream releases.
+
+Everything else is upstream SourceGit; see below.
+
+---
 
 [![stars](https://img.shields.io/github/stars/sourcegit-scm/sourcegit.svg)](https://github.com/sourcegit-scm/sourcegit/stargazers)
 [![forks](https://img.shields.io/github/forks/sourcegit-scm/sourcegit.svg)](https://github.com/sourcegit-scm/sourcegit/forks)
