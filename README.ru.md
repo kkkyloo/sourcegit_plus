@@ -36,6 +36,22 @@ git clone --recursive https://github.com/kkkyloo/sourcegit_plus.git
 dotnet build src/SourceGit.csproj -c Release
 ```
 
+## CI / CD
+
+Форк собирается **только под Windows x64** — остальные платформы из upstream-пайплайна убраны.
+
+* **Каждый push в `master`** запускает `Continuous Integration`: сборка, публикация и упаковка в zip. Готовый архив лежит в артефактах запуска (`package.win-x64`). Там же отдельно гоняется проверка форматирования (`dotnet format --verify-no-changes`).
+* **Релиз** делается пушем тега вида `v*`:
+
+```bash
+git tag v2026.17.2 -m "Plus build on upstream develop"
+git push origin v2026.17.2
+```
+
+Workflow `Release` соберёт win-x64, создаст GitHub Release с описанием из тега и приложит `sourcegit_<версия>.win-x64.zip`.
+
+Версия для имени архива берётся из файла `VERSION` (для CI) или из самого тега (для релиза) — их стоит держать согласованными.
+
 ## Лицензия
 
 MIT, как и у оригинального проекта. См. [LICENSE](LICENSE).
