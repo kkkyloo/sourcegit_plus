@@ -9,6 +9,9 @@
     <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
     <InvariantGlobalization>false</InvariantGlobalization>
 
+    <!-- Plus: this fork publishes its own builds and never notifies about upstream releases. -->
+    <DisableUpdateDetection>true</DisableUpdateDetection>
+
     <Product>SourceGit</Product>
     <Description>OpenSource GIT client</Description>
     <Company>sourcegit-scm</Company>
