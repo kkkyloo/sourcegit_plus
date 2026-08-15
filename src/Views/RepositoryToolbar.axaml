@@ -55,8 +55,8 @@
                   MinWidth="14"
                   Height="14"
                   VerticalAlignment="Center"
-                  IsVisible="{Binding CurrentBranch.Behind.Count, Mode=OneWay, Converter={x:Static c:IntConverters.IsGreaterThanZero}, FallbackValue=False}">
-            <TextBlock Text="{Binding CurrentBranch.Behind.Count, Mode=OneWay}"
+                  IsVisible="{Binding CurrentBranchBehind, Mode=OneWay, Converter={x:Static c:IntConverters.IsGreaterThanZero}}">
+            <TextBlock Text="{Binding CurrentBranchBehind, Mode=OneWay}"
                        FontFamily="{DynamicResource Fonts.Monospace}"
                        FontSize="10"
                        Foreground="{DynamicResource Brush.BadgeFG}"
@@ -82,8 +82,8 @@
                   MinWidth="14"
                   Height="14"
                   VerticalAlignment="Center"
-                  IsVisible="{Binding CurrentBranch.Ahead.Count, Mode=OneWay, Converter={x:Static c:IntConverters.IsGreaterThanZero}, FallbackValue=False}">
-            <TextBlock Text="{Binding CurrentBranch.Ahead.Count, Mode=OneWay}"
+                  IsVisible="{Binding CurrentBranchAhead, Mode=OneWay, Converter={x:Static c:IntConverters.IsGreaterThanZero}}">
+            <TextBlock Text="{Binding CurrentBranchAhead, Mode=OneWay}"
                        FontFamily="{DynamicResource Fonts.Monospace}"
                        FontSize="10"
                        Foreground="{DynamicResource Brush.BadgeFG}"

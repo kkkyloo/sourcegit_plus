@@ -179,7 +179,33 @@ namespace SourceGit.ViewModels
                     if (value != null && !value.Head.Equals(oldHead, StringComparison.Ordinal) && _workingCopy is { UseAmend: true })
                         _workingCopy.UseAmend = false;
                 }
+
+                // Also when the reference did not change: the counts below may still have.
+                RefreshCurrentBranchTrackStatus();
             }
+        }
+
+        public int CurrentBranchAhead
+        {
+            get => _currentBranchAhead;
+            private set => SetProperty(ref _currentBranchAhead, value);
+        }
+
+        public int CurrentBranchBehind
+        {
+            get => _currentBranchBehind;
+            private set => SetProperty(ref _currentBranchBehind, value);
+        }
+
+        /// <summary>
+        ///     Models.Branch is a plain POCO whose Ahead/Behind lists are mutated in place in a
+        ///     few paths (fast-forward, for one). A binding through CurrentBranch.Ahead.Count
+        ///     would never observe those, so mirror the counts as observable properties.
+        /// </summary>
+        public void RefreshCurrentBranchTrackStatus()
+        {
+            CurrentBranchAhead = _currentBranch?.Ahead.Count ?? 0;
+            CurrentBranchBehind = _currentBranch?.Behind.Count ?? 0;
         }
 
         public List<BranchTreeNode> LocalBranchTrees
@@ -1180,6 +1206,8 @@ namespace SourceGit.ViewModels
                     if (_workingCopy != null)
                         _workingCopy.HasRemotes = remotes.Count > 0;
 
+                    RefreshCurrentBranchTrackStatus();
+
                     var hasPendingPullOrPush = CurrentBranch?.IsTrackStatusVisible ?? false;
                     GetOwnerPage()?.ChangeDirtyState(Models.DirtyState.HasPendingPullOrPush, !hasPendingPullOrPush);
                 });
@@ -1949,6 +1977,8 @@ namespace SourceGit.ViewModels
         private List<Models.Remote> _remotes = [];
         private List<Models.Branch> _branches = [];
         private Models.Branch _currentBranch = null;
+        private int _currentBranchAhead = 0;
+        private int _currentBranchBehind = 0;
         private List<BranchTreeNode> _localBranchTrees = [];
         private List<BranchTreeNode> _remoteBranchTrees = [];
         private List<Worktree> _worktrees = [];
