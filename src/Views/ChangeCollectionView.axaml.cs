@@ -166,6 +166,12 @@ namespace SourceGit.Views
         public ChangeCollectionView()
         {
             InitializeComponent();
+
+            // Snapshot the selection before anything else reacts to the press.
+            // The ListBox collapses a multi-selection down to the pressed row while
+            // handling PointerPressed, so reading it from the row handler afterwards
+            // would only ever see a single change and drags would lose the selection.
+            AddHandler(PointerPressedEvent, OnPreviewPointerPressed, RoutingStrategies.Tunnel);
         }
 
         public void ToggleNodeIsExpanded(ViewModels.ChangeTreeNode node)
@@ -528,11 +534,198 @@ namespace SourceGit.Views
             ToolTip.SetTip(control, tip);
         }
 
+        private void OnPreviewPointerPressed(object sender, PointerPressedEventArgs e)
+        {
+            var selected = _selectedChanges;
+            _selectionAtPress = selected is { Count: > 0 } ? new List<Models.Change>(selected) : [];
+        }
+
+        private void OnRowPointerPressed(object sender, PointerPressedEventArgs e)
+        {
+            ResetDragState();
+
+            if (sender is not Control control || !e.GetCurrentPoint(control).Properties.IsLeftButtonPressed)
+                return;
+
+            var pressed = new List<Models.Change>();
+            switch (control.DataContext)
+            {
+                case ViewModels.ChangeTreeNode { IsFolder: true } folder:
+                    CollectChangesInNode(pressed, folder);
+                    break;
+                case ViewModels.ChangeTreeNode { Change: { } nodeChange }:
+                    pressed.Add(nodeChange);
+                    break;
+                case Models.Change change:
+                    pressed.Add(change);
+                    break;
+            }
+
+            if (pressed.Count == 0)
+                return;
+
+            _pressed = true;
+            _pressedEvent = e;
+
+            var cmdKey = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+            var hasModifier = e.KeyModifiers.HasFlag(cmdKey) || e.KeyModifiers.HasFlag(KeyModifiers.Shift);
+            var selection = _selectionAtPress ?? [];
+
+            if (!hasModifier && selection.Count > pressed.Count && IsSubsetOf(pressed, selection))
+            {
+                // Pressing inside an existing multi-selection starts a drag of the whole
+                // selection. Swallow the press so the ListBox keeps it, and collapse to the
+                // pressed row on release instead if no drag turned out to be happening.
+                _pressedChanges = new List<Models.Change>(selection);
+                _collapseSelectionTo = pressed;
+                e.Handled = true;
+            }
+            else
+            {
+                _pressedChanges = pressed;
+            }
+        }
+
+        private void OnRowPointerReleased(object sender, PointerReleasedEventArgs e)
+        {
+            if (_pressed && !_dragStarted && _collapseSelectionTo is { Count: > 0 } collapse)
+                SelectedChanges = collapse;
+
+            ResetDragState();
+        }
+
+        private async void OnRowPointerMoved(object sender, PointerEventArgs e)
+        {
+            if (!_pressed || _dragStarted || _pressedEvent == null || sender is not Control control)
+                return;
+
+            if (_pressedChanges is not { Count: > 0 } payload)
+                return;
+
+            var delta = e.GetPosition(control) - _pressedEvent.GetPosition(control);
+            if (delta.X * delta.X + delta.Y * delta.Y < 64)
+                return;
+
+            _dragStarted = true;
+            _collapseSelectionTo = null;
+
+            // The payload never leaves the process, so hand the changes over directly
+            // instead of encoding paths into the clipboard format - a path is allowed to
+            // contain any separator we could pick.
+            s_dragging = payload;
+
+            var data = new DataTransfer();
+            data.Add(DataTransferItem.Create(s_dndFormat, IsUnstagedChange ? "unstaged" : "staged"));
+
+            try
+            {
+                await DragDrop.DoDragDropAsync(_pressedEvent, data, DragDropEffects.Move);
+            }
+            finally
+            {
+                if (ReferenceEquals(s_dragging, payload))
+                    s_dragging = null;
+
+                ResetDragState();
+            }
+        }
+
+        private void OnDragOver(object sender, DragEventArgs e)
+        {
+            e.DragEffects = CanAcceptDrop(e) ? DragDropEffects.Move : DragDropEffects.None;
+            e.Handled = true;
+        }
+
+        private async void OnDrop(object sender, DragEventArgs e)
+        {
+            e.Handled = true;
+
+            if (!CanAcceptDrop(e))
+                return;
+
+            var dragged = s_dragging;
+            s_dragging = null;
+            ResetDragState();
+
+            var vm = DataContext as ViewModels.WorkingCopy ??
+                     this.FindAncestorOfType<WorkingCopy>()?.DataContext as ViewModels.WorkingCopy;
+            if (vm == null)
+                return;
+
+            // Re-resolve against the live lists - the working copy may have been refreshed
+            // while the drag was in flight, leaving the dragged instances stale.
+            var paths = new HashSet<string>();
+            foreach (var c in dragged)
+                paths.Add(c.Path);
+
+            var source = IsUnstagedChange ? vm.Staged : vm.Unstaged;
+            var targets = new List<Models.Change>();
+            foreach (var c in source)
+            {
+                if (paths.Contains(c.Path))
+                    targets.Add(c);
+            }
+
+            if (targets.Count == 0)
+                return;
+
+            if (IsUnstagedChange)
+                await vm.UnstageChangesAsync(targets, null);
+            else
+                await vm.StageChangesAsync(targets, null);
+        }
+
+        private bool CanAcceptDrop(DragEventArgs e)
+        {
+            if (s_dragging is not { Count: > 0 })
+                return false;
+
+            if (e.DataTransfer.TryGetValue(s_dndFormat) is not { Length: > 0 } source)
+                return false;
+
+            // Only the opposite view accepts the drop.
+            return source.Equals("unstaged", StringComparison.Ordinal) != IsUnstagedChange;
+        }
+
+        private void ResetDragState()
+        {
+            _pressed = false;
+            _dragStarted = false;
+            _pressedEvent = null;
+            _pressedChanges = null;
+            _collapseSelectionTo = null;
+        }
+
+        private static bool IsSubsetOf(List<Models.Change> subset, List<Models.Change> superset)
+        {
+            var paths = new HashSet<string>();
+            foreach (var c in superset)
+                paths.Add(c.Path);
+
+            foreach (var c in subset)
+            {
+                if (!paths.Contains(c.Path))
+                    return false;
+            }
+
+            return true;
+        }
+
+        private static readonly DataFormat<string> s_dndFormat = DataFormat.CreateStringApplicationFormat("sourcegit-dnd-local-changes");
+        private static List<Models.Change> s_dragging = null;
+
         private bool _isUnstagedChange = false;
         private Models.ChangeViewMode _viewMode = Models.ChangeViewMode.Tree;
         private bool _enableCompactFolders = false;
         private List<Models.Change> _changes = null;
         private List<Models.Change> _selectedChanges = null;
         private bool _disableSelectionChangingEvent = false;
+
+        private bool _pressed = false;
+        private bool _dragStarted = false;
+        private PointerPressedEventArgs _pressedEvent = null;
+        private List<Models.Change> _pressedChanges = null;
+        private List<Models.Change> _collapseSelectionTo = null;
+        private List<Models.Change> _selectionAtPress = null;
     }
 }
