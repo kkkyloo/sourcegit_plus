@@ -32,6 +32,10 @@ namespace SourceGit.Commands
         public string SSHKey { get; set; } = string.Empty;
         public string Args { get; set; } = string.Empty;
 
+        // Extra environment variables for this invocation, applied last so they can
+        // override the defaults below (e.g. GIT_INDEX_FILE for a scratch index).
+        public Dictionary<string, string> Envs { get; } = new();
+
         // Only used in `ExecAsync` mode.
         public CancellationToken CancellationToken { get; set; } = CancellationToken.None;
         public bool RaiseError { get; set; } = true;
@@ -189,6 +193,9 @@ namespace SourceGit.Commands
                 start.Environment.Add("LANG", "C");
                 start.Environment.Add("LC_ALL", "C");
             }
+
+            foreach (var env in Envs)
+                start.Environment[env.Key] = env.Value;
 
             var builder = new StringBuilder(2048);
             builder

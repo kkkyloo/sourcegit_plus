@@ -405,6 +405,13 @@
   <x:String x:Key="Text.Discard.IncludeUntracked" xml:space="preserve">Include untracked files</x:String>
   <x:String x:Key="Text.Discard.Total" xml:space="preserve">{0} changes will be discarded</x:String>
   <x:String x:Key="Text.Discard.Warning" xml:space="preserve">You can't undo this action!!!</x:String>
+  <x:String x:Key="Text.DirectCommit.Discard" xml:space="preserve">Discard these changes from the working copy afterwards</x:String>
+  <x:String x:Key="Text.DirectCommit.ForceOverwrite" xml:space="preserve">Commit anyway and overwrite them</x:String>
+  <x:String x:Key="Text.DirectCommit.Message" xml:space="preserve">Message:</x:String>
+  <x:String x:Key="Text.DirectCommit.Message.Placeholder" xml:space="preserve">Commit message</x:String>
+  <x:String x:Key="Text.DirectCommit.OverwritesDetected" xml:space="preserve">The target branch has its own version of these files. Committing will replace them:</x:String>
+  <x:String x:Key="Text.DirectCommit.TargetBranch" xml:space="preserve">Target Branch:</x:String>
+  <x:String x:Key="Text.DirectCommit.Title" xml:space="preserve">Commit Directly to Branch</x:String>
   <x:String x:Key="Text.EditBranchDescription" xml:space="preserve">Edit Branch's Description</x:String>
   <x:String x:Key="Text.EditBranchDescription.Target" xml:space="preserve">Target:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Bookmark" xml:space="preserve">Bookmark:</x:String>
@@ -424,6 +431,7 @@
   <x:String x:Key="Text.File.HexViewer" xml:space="preserve">HEX VIEWER</x:String>
   <x:String x:Key="Text.File.HexViewer.GotoAddress" xml:space="preserve">Go to address...</x:String>
   <x:String x:Key="Text.FileCM.AssumeUnchanged" xml:space="preserve">Assume unchanged</x:String>
+  <x:String x:Key="Text.FileCM.Commit2Branch" xml:space="preserve">Commit to Branch...</x:String>
   <x:String x:Key="Text.FileCM.CustomAction" xml:space="preserve">Custom Action</x:String>
   <x:String x:Key="Text.FileCM.Discard" xml:space="preserve">Discard...</x:String>
   <x:String x:Key="Text.FileCM.DiscardMulti" xml:space="preserve">Discard {0} files...</x:String>

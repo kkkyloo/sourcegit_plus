@@ -409,6 +409,13 @@
   <x:String x:Key="Text.Discard.IncludeUntracked" xml:space="preserve">Включить неотслеживаемые файлы</x:String>
   <x:String x:Key="Text.Discard.Total" xml:space="preserve">{0} изменений будут отменены</x:String>
   <x:String x:Key="Text.Discard.Warning" xml:space="preserve">Вы не можете отменить это действие!!!</x:String>
+  <x:String x:Key="Text.DirectCommit.Discard" xml:space="preserve">Затем убрать эти изменения из рабочей копии</x:String>
+  <x:String x:Key="Text.DirectCommit.ForceOverwrite" xml:space="preserve">Всё равно закоммитить и перезаписать их</x:String>
+  <x:String x:Key="Text.DirectCommit.Message" xml:space="preserve">Сообщение:</x:String>
+  <x:String x:Key="Text.DirectCommit.Message.Placeholder" xml:space="preserve">Сообщение коммита</x:String>
+  <x:String x:Key="Text.DirectCommit.OverwritesDetected" xml:space="preserve">В целевой ветке своя версия этих файлов. Коммит заменит их:</x:String>
+  <x:String x:Key="Text.DirectCommit.TargetBranch" xml:space="preserve">Целевая ветка:</x:String>
+  <x:String x:Key="Text.DirectCommit.Title" xml:space="preserve">Коммит напрямую в ветку</x:String>
   <x:String x:Key="Text.EditBranchDescription" xml:space="preserve">Править описание ветки</x:String>
   <x:String x:Key="Text.EditBranchDescription.Target" xml:space="preserve">Цель:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Bookmark" xml:space="preserve">Закладка:</x:String>
@@ -428,6 +435,7 @@
   <x:String x:Key="Text.File.HexViewer" xml:space="preserve">ПРОСМОТР В ШЕСТНАДЦАТЕРИЧНОМ ФОРМАТЕ</x:String>
   <x:String x:Key="Text.File.HexViewer.GotoAddress" xml:space="preserve">Перейти по адресу...</x:String>
   <x:String x:Key="Text.FileCM.AssumeUnchanged" xml:space="preserve">Не отслеживать</x:String>
+  <x:String x:Key="Text.FileCM.Commit2Branch" xml:space="preserve">Коммит в ветку...</x:String>
   <x:String x:Key="Text.FileCM.CustomAction" xml:space="preserve">Пользовательское действие</x:String>
   <x:String x:Key="Text.FileCM.Discard" xml:space="preserve">Отклонить...</x:String>
   <x:String x:Key="Text.FileCM.DiscardMulti" xml:space="preserve">Отклонить файлы ({0})...</x:String>
