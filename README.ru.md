@@ -3,7 +3,9 @@
 [English (README.md)](README.md) | **Русский**
 
 > Форк [SourceGit](https://github.com/sourcegit-scm/sourcegit) с несколькими дополнительными возможностями.
-> Основан на upstream **v2026.17**. Скачать: **[последний релиз](https://github.com/kkkyloo/sourcegit_plus/releases/latest)**.
+> Основан на ветке upstream `develop` (после v2026.17, в сторону v2026.18), поэтому уже включает
+> встроенный hex-просмотрщик, фикс рассинхрона прокрутки в side-by-side диффе и `AddKeysToAgent` для ssh.
+> Скачать: **[последний релиз](https://github.com/kkkyloo/sourcegit_plus/releases/latest)**.
 
 ## Что добавлено в Plus
 

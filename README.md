@@ -3,7 +3,9 @@
 **English** | [Русский (README.ru.md)](README.ru.md)
 
 > Fork of [SourceGit](https://github.com/sourcegit-scm/sourcegit) with a few extra features.
-> Tracks upstream **v2026.17**. Download: **[latest release](https://github.com/kkkyloo/sourcegit_plus/releases/latest)**.
+> Tracks upstream `develop` (post-v2026.17, heading to v2026.18), so it already carries the
+> built-in hex viewer, the side-by-side diff scroll fix and `AddKeysToAgent` for ssh.
+> Download: **[latest release](https://github.com/kkkyloo/sourcegit_plus/releases/latest)**.
 
 ## Plus-only features
 
