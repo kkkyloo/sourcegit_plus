@@ -18,9 +18,9 @@ Everything else is upstream SourceGit; see below.
 
 ## Builds
 
-This fork builds **for Windows x64 only**; the other platforms of the upstream pipeline are removed.
-Pushing to `master` produces a zip in the run's artifacts; pushing a `v*` tag cuts a GitHub Release
-with `sourcegit_<version>.win-x64.zip` attached.
+This fork builds **Windows x64 and Linux** (x64 and arm64). macOS is not in the pipeline.
+Pushing to `master` produces packages in the run's artifacts; pushing a `v*` tag cuts a GitHub Release
+with `sourcegit_<version>.win-x64.zip` plus Linux AppImage, `.deb` and `.rpm`.
 
 ---
 

@@ -38,17 +38,17 @@ dotnet build src/SourceGit.csproj -c Release
 
 ## CI / CD
 
-Форк собирается **только под Windows x64** — остальные платформы из upstream-пайплайна убраны.
+Форк собирается **под Windows x64 и Linux** (x64 и arm64). macOS в пайплайне нет.
 
-* **Каждый push в `master`** запускает `Continuous Integration`: сборка, публикация и упаковка в zip. Готовый архив лежит в артефактах запуска (`package.win-x64`). Там же отдельно гоняется проверка форматирования (`dotnet format --verify-no-changes`).
+* **Каждый push в `master`** запускает `Continuous Integration`: сборка, публикация и упаковка. В артефактах запуска — `package.win-x64` (zip) и `package.linux-*` (AppImage, deb, rpm). Там же отдельно гоняется проверка форматирования (`dotnet format --verify-no-changes`).
 * **Релиз** делается пушем тега вида `v*`:
 
 ```bash
-git tag v2026.17.2 -m "Plus build on upstream develop"
-git push origin v2026.17.2
+git tag v2026.17.3 -m "Plus build on upstream develop"
+git push origin v2026.17.3
 ```
 
-Workflow `Release` соберёт win-x64, создаст GitHub Release с описанием из тега и приложит `sourcegit_<версия>.win-x64.zip`.
+Workflow `Release` соберёт Windows и Linux, создаст GitHub Release с описанием из тега и приложит zip для win-x64 плюс AppImage / deb / rpm для Linux.
 
 Версия для имени архива берётся из файла `VERSION` (для CI) или из самого тега (для релиза) — их стоит держать согласованными.
 
