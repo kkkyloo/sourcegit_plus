@@ -18,9 +18,11 @@ Everything else is upstream SourceGit; see below.
 
 ## Builds
 
-This fork builds **Windows x64 and Linux** (x64 and arm64). macOS is not in the pipeline.
+This fork builds **Windows x64**, **macOS** (Intel and Apple Silicon) and **Linux** (x64 and arm64).
 Pushing to `master` produces packages in the run's artifacts; pushing a `v*` tag cuts a GitHub Release
-with `sourcegit_<version>.win-x64.zip` plus Linux AppImage, `.deb` and `.rpm`.
+with `sourcegit_<version>.win-x64.zip`, `sourcegit_<version>.osx-x64.zip`,
+`sourcegit_<version>.osx-arm64.zip` plus Linux AppImage, `.deb` and `.rpm`.
+The macOS packages are unsigned, so check the macOS notes below before the first launch.
 
 ---
 
